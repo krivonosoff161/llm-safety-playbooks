@@ -12,7 +12,8 @@ cross-repository phases belong to the
 - Distribution: Markdown playbooks, machine-checkable guidance, a stdlib-only deterministic
   offline advisory evaluator, and published data-only Python distribution
   `llm-safety-playbooks==0.1.0`. The wheel has no Harness entry point. Published Harness
-  `v1.4.0` exposes it through the passive `playbooks` extra.
+  `v1.4.0` first exposed it through the passive `playbooks` extra; current Harness
+  `1.14.2` retains the pin in its [package extras](https://github.com/krivonosoff161/agentic-security-harness/blob/v1.14.2/pyproject.toml).
 - Platforms: the content supports Linux and Windows workflows. The current documentation
   contract CI records Linux only.
 - Authority: `none`.

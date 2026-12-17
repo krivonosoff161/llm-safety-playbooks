@@ -25,7 +25,7 @@ Install the exact public distribution directly or through Harness:
 
 ```bash
 python -m pip install llm-safety-playbooks==0.1.0
-python -m pip install "agentic-security-harness[playbooks]==1.4.0"
+python -m pip install "agentic-security-harness[playbooks]==1.14.2"
 ```
 
 The installed API exposes only verified canonical bytes:
@@ -37,8 +37,13 @@ pack = policy_pack_bytes()
 ```
 
 Importing the package does not load entry points, execute Markdown, inspect content, call a
-provider, or authorize an effect. Published Harness `v1.4.0` exposes the package through
-the passive `playbooks` extra; installation does not activate or execute the playbooks.
+provider, or authorize an effect. Published Harness `v1.4.0` first exposed the package through
+the passive `playbooks` extra; current Harness `1.14.2` retains the exact 0.1.0 pin.
+Installation does not activate or execute the playbooks. See the
+[Harness companion guide](https://github.com/krivonosoff161/agentic-security-harness/blob/v1.14.2/docs/companion-extensions.md)
+and [package extras](https://github.com/krivonosoff161/agentic-security-harness/blob/v1.14.2/pyproject.toml).
+The earlier `python -m pip install "agentic-security-harness[playbooks]==1.4.0"`
+command remains a historical pinned pairing, not the current quickstart.
 
 ## Core Rule
 
