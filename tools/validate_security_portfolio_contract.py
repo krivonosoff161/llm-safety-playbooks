@@ -5,12 +5,42 @@ import json
 from pathlib import Path
 
 
+# Keep the reviewed description separate from the machine-readable fields.
+INTRO_SHA256 = "c904ce8b6787d30b07d958240588d5f52fab6fd2194749aab0b58a56d662ac7b"
+
+
+def validate_map(text: str) -> None:
+    prefix, marker, payload = text.partition("```json\n")
+    raw, end, tail = payload.partition("\n```")
+    if not marker or not end or tail.strip():
+        raise SystemExit("ambiguous repository map")
+    if hashlib.sha256(prefix.encode("utf-8")).hexdigest() != INTRO_SHA256:
+        raise SystemExit("ambiguous repository map")
+    expected = {
+        "kind": "repository-map/v1",
+        "repository": "llm-safety-playbooks",
+        "stable_ref": "main",
+        "task_ref": "codex/*",
+        "grants": [],
+    }
+
+    def unique(items):
+        data = dict(items)
+        if len(data) != len(items):
+            raise SystemExit("duplicate map field")
+        return data
+
+    try:
+        facts = json.loads(raw, object_pairs_hook=unique)
+    except ValueError as exc:
+        raise SystemExit("invalid map JSON") from exc
+    if facts != expected:
+        raise SystemExit("repository map identity or authority drift")
+
+
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
-    agent_contract = " ".join((root / "AGENTS.md").read_text(encoding="utf-8").split())
-    for phrase in ("main", "codex/*", "never weaken", "separate owner gates", "grant no authority"):
-        if phrase not in agent_contract:
-            raise SystemExit(f"agent authority contract drift: {phrase}")
+    validate_map((root / "AGENTS.md").read_text(encoding="utf-8"))
     contract = json.loads(
         (root / "docs" / "security-portfolio-roadmap-contract.json").read_text(encoding="utf-8")
     )
